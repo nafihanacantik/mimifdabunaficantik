@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145c43">
+  <meta name="description" content="Sistem Informasi Akademik dan Administrasi Guru MI Miftahul Huda Ng Reco.">
+  <title>MI Miftahul Huda Ng Reco | Sistem Guru</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo-mimifda.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <div class="auth-decoration"></div>
+    <main class="auth-card">
+      <div class="brand-lockup">
+        <div class="logo-wrap"><img src="logo-mimifda.png" alt="Logo MI Miftahul Huda" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo-fallback">م</span></div>
+        <div><div class="eyebrow">SISTEM INFORMASI GURU</div><h1>MI Miftahul Huda</h1><p>Ng Reco · Madrasah Ibtidaiyah</p></div>
+      </div>
+      <div class="auth-welcome"><span class="welcome-pill">✦ Assalamu’alaikum</span><h2>Belajar, mengabdi,<br><em>menginspirasi.</em></h2><p>Satu ruang untuk mengelola kehadiran, penilaian, jurnal, dan perkembangan peserta didik.</p></div>
+      <div class="auth-tabs"><button class="tab active" id="loginTab">Masuk</button><button class="tab" id="signupTab">Daftar akun</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email<input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="username" required></label>
+        <label>Kata sandi<input id="loginPassword" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required minlength="6"></label>
+        <button class="btn-primary full" type="submit">Masuk ke dashboard <span>→</span></button>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <label>Nama lengkap<input id="signupName" type="text" placeholder="Nama lengkap guru" autocomplete="name" required></label>
+        <label>Email<input id="signupEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></label>
+        <label>Kata sandi<input id="signupPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" minlength="6" required></label>
+        <button class="btn-primary full" type="submit">Buat akun guru <span>→</span></button>
+        <p class="form-note">Pendaftaran menggunakan email. Jika konfirmasi email diaktifkan di Supabase, silakan verifikasi email sebelum masuk.</p>
+      </form>
+      <div id="authMessage" class="message" role="status"></div>
+      <div class="auth-foot"><span>❋</span> Berilmu · Berakhlak · Berprestasi</div>
+    </main>
+    <div class="auth-side-note">“Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia.”</div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-brand">
+        <div class="side-logo"><img src="logo-mimifda.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo-fallback">م</span></div>
+        <div><strong>MI MIFTAHUL HUDA</strong><small>NG RECO · AKADEMIK</small></div>
+      </div>
+      <div class="side-caption">MENU UTAMA</div>
+      <nav class="nav-list">
+        <button class="nav-item selected" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="dashboard"><span>▦</span> Beranda</button>
+        <div class="nav-group"><button class="nav-item group-toggle"><span>◷</span> Absensi <b>⌄</b></button><div class="subnav"><button data-page="absensi">Absensi harian</button><button data-page="riwayat-absensi">Riwayat absensi</button><button data-page="rekap-absensi">Rekapitulasi absensi</button></div></div>
+        <div class="nav-group"><button class="nav-item group-toggle"><span>✎</span> Nilai <b>⌄</b></button><div class="subnav"><button data-page="entri-nilai">Entri nilai</button><button data-page="rekap-nilai">Rekapitulasi nilai</button></div></div>
+        <button class="nav-item" data-page="jurnal"><span>▤</span> Jurnal</button>
+        <div class="nav-group"><button class="nav-item group-toggle"><span>♧</span> Laporan <b>⌄</b></button><div class="subnav"><button data-page="laporan-kehadiran">Laporan kehadiran</button><button data-page="laporan-nilai">Laporan nilai</button><button data-page="profil-siswa">Profil siswa</button></div></div>
+        <div class="nav-group"><button class="nav-item group-toggle"><span>♙</span> Wali kelas <b>⌄</b></button><div class="subnav"><button data-page="absensi-siswa">Absensi siswa</button><button data-page="manajemen-siswa">Manajemen siswa</button><button data-page="laporan-siswa">Laporan siswa</button></div></div>
+        <button class="nav-item" data-page="profil"><span>◎</span> Profil saya</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="quote-mini">“Mendidik dengan hati,<br>menguatkan generasi.”</div><button id="logoutBtn" class="logout-btn"><span>↪</span> Keluar akun</button></div>
+    </aside>
+    <div id="sidebarScrim" class="scrim"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn" aria-label="Buka menu">☰</button>
+        <div class="crumb"><span>MI Miftahul Huda</span><i>/</i><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="date-chip" id="todayLabel"></span><div class="avatar" id="topAvatar">G</div></div>
+      </header>
+      <section class="content">
+        <div id="dashboardPage" class="page">
+          <div class="hero">
+            <div class="hero-copy"><div class="hero-kicker">✦ RUANG KERJA GURU</div><h1 id="welcomeTitle">Selamat datang!</h1><p>Semoga hari ini menjadi kesempatan untuk menebar ilmu, membimbing dengan sabar, dan menghadirkan kebaikan.</p><div class="hero-meta"><span>☼</span> <span id="heroDate"></span></div></div>
+            <div class="hero-art"><div class="sun"></div><div class="arch"></div><div class="book">✧</div><div class="hero-leaf">❋</div></div>
+          </div>
+          <div class="section-heading"><div><span class="section-kicker">AKSES CEPAT</span><h2>Aktivitas utama</h2></div><span class="muted">Pilih layanan untuk memulai</span></div>
+          <div class="quick-grid">
+            <button class="quick-card green" data-page="absensi"><span class="quick-icon">◷</span><strong>Absensi</strong><small>Catat kehadiran</small><span class="card-arrow">↗</span></button>
+            <button class="quick-card amber" data-page="entri-nilai"><span class="quick-icon">✎</span><strong>Entri nilai</strong><small>Kelola penilaian</small><span class="card-arrow">↗</span></button>
+            <button class="quick-card blue" data-page="riwayat-absensi"><span class="quick-icon">▤</span><strong>Riwayat absensi</strong><small>Lihat catatan hadir</small><span class="card-arrow">↗</span></button>
+            <button class="quick-card lilac" data-page="jurnal"><span class="quick-icon">▧</span><strong>Jurnal</strong><small>Catatan pembelajaran</small><span class="card-arrow">↗</span></button>
+            <button class="quick-card rose" data-page="absensi-siswa"><span class="quick-icon">♙</span><strong>Wali kelas</strong><small>Pantau peserta didik</small><span class="card-arrow">↗</span></button>
+            <button class="quick-card teal" data-page="laporan-siswa"><span class="quick-icon">▥</span><strong>Laporan siswa</strong><small>Ringkasan perkembangan</small><span class="card-arrow">↗</span></button>
+          </div>
+          <div class="section-heading stats-heading"><div><span class="section-kicker">RINGKASAN MADRASAH</span><h2>Statistik keseluruhan</h2></div><span class="live-label"><i></i> Data terhubung</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total siswa</span><span class="stat-icon mint">♙</span></div><strong id="studentCount">—</strong><small>Terdaftar di sistem</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Catatan absensi</span><span class="stat-icon gold">◷</span></div><strong id="attendanceCount">—</strong><small>Seluruh pencatatan</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Entri nilai</span><span class="stat-icon sky">✎</span></div><strong id="gradeCount">—</strong><small>Data penilaian tersimpan</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Jurnal guru</span><span class="stat-icon lilac-bg">▤</span></div><strong id="journalCount">—</strong><small>Catatan pembelajaran</small></article>
+          </div>
+          <div class="lower-grid">
+            <article class="panel chart-panel"><div class="panel-head"><div><span class="section-kicker">AKTIVITAS</span><h3>Ringkasan kehadiran</h3></div><span class="chart-period">Data tercatat</span></div><div class="chart" id="attendanceChart"><div class="chart-empty">Grafik akan tampil setelah data absensi tersedia.</div></div><div class="chart-legend"><span><i class="legend-dot present"></i>Hadir</span><span><i class="legend-dot absent"></i>Tidak hadir</span></div></article>
+            <article class="panel verse-panel"><span class="verse-star">✧</span><span class="section-kicker">INSPIRASI HARI INI</span><div class="arabic">رَبِّ زِدْنِي عِلْمًا</div><h3>“Ya Tuhanku, tambahkanlah ilmu kepadaku.”</h3><p>QS. Taha: 114</p><div class="verse-line"></div><small>Terus bertumbuh dalam ilmu dan ketulusan.</small></article>
+          </div>
+          <div class="footer-note">© <span id="year"></span> MI Miftahul Huda Ng Reco · Dibangun untuk mendukung pendidikan madrasah.</div>
+        </div>
+        <div id="modulePage" class="page hidden"><div class="module-header"><span class="section-kicker">RUANG KERJA MADRASAH</span><h1 id="moduleTitle">Halaman</h1><p id="moduleDesc">Kelola data akademik dengan mudah dan tertata.</p></div><div class="panel module-panel"><div class="module-icon">✧</div><h2 id="modulePanelTitle">Modul siap dikembangkan</h2><p id="modulePanelDesc">Halaman ini sudah disiapkan sebagai tujuan navigasi. Fitur penyimpanan dan formulir khusus akan dihubungkan ke tabel Supabase sesuai alur kerja madrasah.</p><div class="module-tip">Koneksi Supabase aktif · Struktur database awal tersedia di <b>database.sql</b>.</div></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
